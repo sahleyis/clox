@@ -28,7 +28,7 @@ typedef enum {
 // function declarations for its init function and freeing the mmeory from the VM
 void initVM();
 void freeVM();
-InterpretResult interpret(Chunk* chunk);
+InterpretResult interpret(const char* source);
 
 void push(Value value);
 Value pop();

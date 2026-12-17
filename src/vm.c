@@ -3,6 +3,7 @@
 #include "headers/common.h"
 #include "headers/debug.h"
 #include "headers/vm.h"
+#include "headers/compiler.h"
 
 // declaraing a global VM object in order to avoid passing around a pointer to the VM to all of them
 VM vm;
@@ -104,11 +105,7 @@ static InterpretResult run() {
 #undef BINARY_OP
 }
 
-InterpretResult interpret(Chunk* chunk) {
-    vm.chunk = chunk;
-
-    // vm.ip is the location of the instruction currently being executed, its stored as a field in VM
-    // we initialise vm.ip by pointing it at the first byt of code in the chunk
-    vm.ip = vm.chunk->code;
-    return run();
+InterpretResult interpret(const char* source) {
+    compile(source);
+    return INTERPRET_OK;
 }

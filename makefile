@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror -std=c99 -g -Isrc/headers # to remove treat warnings as errors remove -Werror
+CFLAGS = -Wall -Wextra  -std=c99 -g -Isrc/headers # to remove treat warnings as errors remove -Werror
 TARGET = build/clox
 
 # Automatically find all .c files in the src directory

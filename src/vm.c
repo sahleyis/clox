@@ -106,6 +106,22 @@ static InterpretResult run() {
 }
 
 InterpretResult interpret(const char* source) {
-    compile(source);
-    return INTERPRET_OK;
+    // create a new chunk and pass it over to the compiler
+    Chunk chunk;
+    initChunk(&chunk);
+
+    // if it doenst compile it frees the chunk and returns an error
+    if (!compile(source, &chunk)) {
+        freeChunk(&chunk);
+        return INTERPRET_COMPILE_ERROR;
+    }
+
+    // sends the completed chunk to the vm for it to be executed
+    vm.chunk = &chunk;
+    vm.ip = vm.chunk->code;
+
+    InterpretResult result = run();
+
+    freeChunk(&chunk);
+    return result;
 }

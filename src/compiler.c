@@ -8,7 +8,7 @@
 #include "headers/scanner.h"
 
 #ifdef DEBUG_PRINT_CODE
-#include "debug.h"
+#include "headers/debug.h"
 #endif
 
 typedef struct {

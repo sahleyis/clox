@@ -177,7 +177,8 @@ static void grouping() {
 static void number() {
     // we assume the token for the number has already been consumed and is stored in previous, we take that lexeme and use the C library to convert it to a double value
     double value = strtod(parser.previous.start, NULL);
-    emitConstant(value);
+    // boxes the value into the NUMBER_VAL type 
+    emitConstant(NUMBER_VAL(value));
 }
 
 static void unary() {

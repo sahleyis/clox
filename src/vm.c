@@ -58,6 +58,10 @@ static Value peek(int distance) {
     return vm.stackTop[-1 - distance];
 }
 
+static bool isFalsey(Value value) {
+    return IS_NIL(value) || (IS_BOOL(value) && !AS_BOOL(value));
+}
+
 static InterpretResult run() {
 
 // reads the byte currently pointed at by ip and then advances the instruction pointer
@@ -99,6 +103,16 @@ static InterpretResult run() {
                 push(constant);
                 break;
             }
+            // each instruction summons the appropriate value and pushes it onto the stack
+            case OP_NIL: push(NIL_VAL); break;
+            case OP_TRUE: push(BOOL_VAL(true)); break;
+            case OP_FALSE: push(BOOL_VAL(false)); break;
+            case OP_EQUAL: {
+                Value b = pop();
+                Value a = pop();
+                push(BOOL_VAL(valuesEqual(a, b)));
+                break;
+            }
             case OP_NEGATE: {
                 // checks if the operand is a number, if not it throws a runtime error, then it unboxes the value we get, then we negate it and box that value then push it onto the stack
                 if (!IS_NUMBER(peek(0))) {
@@ -108,6 +122,8 @@ static InterpretResult run() {
                 push(NUMBER_VAL(-AS_NUMBER(pop())));
                 break;
             }
+            case OP_GREATER: BINARY_OP(BOOL_VAL, >); break;
+            case OP_LESS: BINARY_OP(BOOL_VAL, <); break;
             case OP_ADD: {
                 BINARY_OP(NUMBER_VAL, +);
                 break;
@@ -124,6 +140,10 @@ static InterpretResult run() {
                 BINARY_OP(NUMBER_VAL, /);
                 break;
             }
+            case OP_NOT:
+                // pops the one operand, perofmrs the operation and pushes the result
+                push(BOOL_VAL(isFalsey(pop())));
+                break;
             case OP_RETURN: {
                 printValue(pop());
                 printf("\n");

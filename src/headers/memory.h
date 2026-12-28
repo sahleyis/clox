@@ -3,6 +3,9 @@
 
 #include "common.h"
 
+#define ALLOCATE(type, count) \
+    (type*)reallocate(NULL, 0, sizeof(type) * (count))
+
 // a macro that pastes the code after the end of the parameter wherever it sees GROW_CAPACITY
 // it replaces the capacity with the value that capacity was passed into
 #define GROW_CAPACITY(capacity) \

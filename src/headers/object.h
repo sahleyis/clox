@@ -1,0 +1,38 @@
+#ifndef clox_object_h
+#define clox_object_h
+
+#include "common.h"
+#include "value.h"
+
+#define OBJ_TYPE(value)     (AS_OBJ(value)->type)
+
+// checks if the provided value is a string
+#define IS_STRING(value)    isObjType(value, OBJ_STRING)
+
+// take a value that is expected to contain a pointer to a valid ObjString on the heap
+#define AS_STRING(value)    ((OBJString*)AS_OBJ(value)) // returns ObjString* pointer
+#define AS_CSTRING(value)   (((ObjString*)AS_OBJ(value))->chars) // returns the character array itself
+
+// all heap-allocated types/ Objects
+typedef enum {
+    OBJ_STRING,
+} ObjType;
+
+// struct definitions for Objects
+struct Obj {
+    ObjType type; // tag field that identifies what kind of object it is
+};
+
+struct ObjString {
+    Obj obj;
+    int length;
+    char* chars;
+};
+
+ObjString* copyString(const char* chars, int lenth);
+
+static inline bool isObjType(Value value, ObjType type) {
+    return IS_OBJ(value) && AS_OBJ(value)->type == type;
+}
+
+#endif

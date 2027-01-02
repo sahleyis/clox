@@ -16,6 +16,8 @@ static Obj* allocateObject(size_t size, ObjType type) {
     Obj* object = (Obj*)reallocate(NULL, 0, size);
     // initialises the objects state, right now its only the type tag
     object->type = type;
+    object->next = vm.objects;
+    vm.objects = object;
     return object;
 }
 
@@ -27,6 +29,11 @@ static ObjString* allocateString(char* chars, int length) {
     return string;
 }
 
+// takes ownership of its given string instead of creating a copy of the characters on the heap that the ObjStirng can own
+ObjString* takeString(char* chars, int length) {
+    return allocateString(chars, length);
+}
+
 ObjString* copyString(const char* chars, int length) {
     // allocate the new array on the heap, big enough for the strings characters and the trailing terminator using the ALLOCATE macro
     char* heapChars = ALLOCATE(char, length + 1);
@@ -34,4 +41,13 @@ ObjString* copyString(const char* chars, int length) {
     memcpy(heapChars, chars, length);
     heapChars[length] = '\0';
     return allocateString(heapChars, length);
+}
+
+// prints object but right now we only have a case for strings
+void printObject(Value value) {
+    switch (OBJ_TYPE(value)) {
+        case OBJ_STRING: 
+            printf("%s", AS_CSTRING(value));
+            break;
+    }
 }

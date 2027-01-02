@@ -1,9 +1,10 @@
 #include "headers/value.h"
 #include <stdio.h>
+#include <string.h>
 
+#include "headers/object.h"
 #include "headers/memory.h"
-#include "memory.h"
-#include "values.h"
+#include "headers/value.h"
 
 // initialises the value array
 void initValueArray(ValueArray* array) {
@@ -51,6 +52,12 @@ bool valuesEqual(Value a, Value b) {
         case VAL_BOOL: return AS_BOOL(a) == AS_BOOL(b);
         case VAL_NIL: return true;
         case VAL_NUMBER: return AS_NUMBER(a) == AS_NUMBER(b);
+        // checks if bboth character arrays contain the same elements and if they have the same length 
+        case VAL_OBJ: {
+            ObjString* aString = AS_STRING(a);
+            ObjString* bString = AS_STRING(b);
+            return aString->length == bString->length && memcmp(aString->chars, bString->chars, aString->length) == 0;
+        }
         default: return false; // Unreachable
     }
 }

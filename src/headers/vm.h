@@ -17,6 +17,7 @@ typedef struct {
 
     // a direct pointer to the top of the stack since its faster to dereference the pointer then calculate the offset from the index
     Value* stackTop;
+    Obj* objects;
 } VM;
 
 typedef enum {
@@ -24,6 +25,8 @@ typedef enum {
     INTERPRET_COMPILE_ERROR,
     INTERPRET_RUNTIME_ERROR,
 } InterpretResult;
+
+extern VM vm;
 
 // function declarations for its init function and freeing the mmeory from the VM
 void initVM();
